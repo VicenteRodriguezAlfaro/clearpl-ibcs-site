@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   BarChart3,
   Check,
@@ -14,7 +14,14 @@ import {
 import { IBCSPlaygroundTable, PlaygroundConfig } from "./components/IBCSPlaygroundTable";
 import { SAMPLE_DATASETS } from "./data/sampleDatasets";
 
-type PageTab = "playground" | "pricing" | "support" | "privacy";
+type PageTab = "playground" | "pricing" | "support" | "privacy" | "terms";
+
+const VALID_TABS: PageTab[] = ["playground", "pricing", "support", "privacy", "terms"];
+
+function readTabFromHash(): PageTab {
+  const hash = window.location.hash.replace(/^#\/?/, "").toLowerCase() as PageTab;
+  return VALID_TABS.includes(hash) ? hash : "playground";
+}
 
 const SAMPLE_DAX = `-- 1. Actual (AC)
 AC Amount = SUM('GL_Facts'[ActualAmount])
@@ -37,7 +44,13 @@ IF(
 Variance Note = SELECTEDVALUE('BoardComments'[Commentary])`;
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<PageTab>("playground");
+  const [activeTab, setActiveTab] = useState<PageTab>(() => readTabFromHash());
+
+  useEffect(() => {
+    const onHashChange = () => setActiveTab(readTabFromHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
   const [datasetId, setDatasetId] = useState<string>(SAMPLE_DATASETS[0].id);
   const [selectedRowLabel, setSelectedRowLabel] = useState<string | null>(null);
   const [selectedRowId, setSelectedRowId] = useState<string | null>(null);
@@ -67,6 +80,9 @@ export const App: React.FC = () => {
 
   const switchTab = (tab: PageTab) => {
     setActiveTab(tab);
+    if (window.location.hash !== `#${tab}`) {
+      window.history.replaceState(null, "", `#${tab}`);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -132,7 +148,14 @@ export const App: React.FC = () => {
               className={`nav-btn ${activeTab === "privacy" ? "nav-btn--active" : ""}`}
               onClick={() => switchTab("privacy")}
             >
-              Privacy &amp; Certification
+              Privacy
+            </button>
+            <button
+              type="button"
+              className={`nav-btn ${activeTab === "terms" ? "nav-btn--active" : ""}`}
+              onClick={() => switchTab("terms")}
+            >
+              Terms / EULA
             </button>
           </nav>
 
@@ -522,6 +545,47 @@ export const App: React.FC = () => {
 
               <h3>4. Contact</h3>
               <p>For privacy, security questionnaires, or SOC/compliance inquiries: <strong>support@clearpl.app</strong>.</p>
+            </div>
+          </section>
+        )}
+
+        {activeTab === "terms" && (
+          <section className="content-page">
+            <div className="page-head">
+              <div className="hero-eyebrow">
+                <ShieldCheck size={13} /> End-User License Agreement (EULA)
+              </div>
+              <h2>Terms of Use &amp; Software License</h2>
+              <p>Effective Date: December 2026 · ClearPL Analytics</p>
+            </div>
+
+            <div className="privacy-card">
+              <h3>1. License Grant</h3>
+              <p>
+                ClearPL Analytics grants you a non-exclusive, non-transferable license to use the ClearPL Power BI
+                Custom Visual within Microsoft Power BI Desktop, Power BI Service, and Power BI Embedded in accordance
+                with your active Microsoft AppSource tier (Free Core or paid Pro/Enterprise seat assignment).
+              </p>
+
+              <h3>2. Billing, Renewals &amp; Seat Assignment</h3>
+              <p>
+                Paid subscriptions are transacted and managed exclusively through Microsoft AppSource and the Microsoft
+                365 Admin Center. Seat assignment, cancellation, and refund terms follow Microsoft Commercial
+                Marketplace policies.
+              </p>
+
+              <h3>3. Acceptable Use &amp; Restrictions</h3>
+              <p>
+                You may distribute Power BI reports (<code>.pbix</code>, PDF, PowerPoint) created with ClearPL inside
+                your organization. Reverse-engineering, reselling, or redistributing the packaged <code>.pbiviz</code>{" "}
+                binary as a standalone product is prohibited.
+              </p>
+
+              <h3>4. Disclaimer &amp; Limitation of Liability</h3>
+              <p>
+                ClearPL is provided &quot;as is&quot; for financial visualization and reporting. Users remain
+                responsible for validating underlying DAX calculations, accounting policies, and regulatory filings.
+              </p>
             </div>
           </section>
         )}
