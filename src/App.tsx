@@ -65,6 +65,11 @@ export const App: React.FC = () => {
     pctOutlierCap: 50
   });
 
+  const switchTab = (tab: PageTab) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const switchDataset = (id: string) => {
     const ds = SAMPLE_DATASETS.find((d) => d.id === id) || SAMPLE_DATASETS[0];
     setDatasetId(ds.id);
@@ -87,7 +92,7 @@ export const App: React.FC = () => {
     <div className="site-shell">
       <header className="site-nav">
         <div className="site-nav-inner">
-          <div className="brand" onClick={() => setActiveTab("playground")}>
+          <div className="brand" onClick={() => switchTab("playground")}>
             <div className="brand-mark" aria-hidden="true">
               <span className="bm-axis" />
               <span className="bm-pos-1" />
@@ -104,28 +109,28 @@ export const App: React.FC = () => {
             <button
               type="button"
               className={`nav-btn ${activeTab === "playground" ? "nav-btn--active" : ""}`}
-              onClick={() => setActiveTab("playground")}
+              onClick={() => switchTab("playground")}
             >
               Live Playground
             </button>
             <button
               type="button"
               className={`nav-btn ${activeTab === "pricing" ? "nav-btn--active" : ""}`}
-              onClick={() => setActiveTab("pricing")}
+              onClick={() => switchTab("pricing")}
             >
               Pricing &amp; AppSource
             </button>
             <button
               type="button"
               className={`nav-btn ${activeTab === "support" ? "nav-btn--active" : ""}`}
-              onClick={() => setActiveTab("support")}
+              onClick={() => switchTab("support")}
             >
               Setup &amp; DAX
             </button>
             <button
               type="button"
               className={`nav-btn ${activeTab === "privacy" ? "nav-btn--active" : ""}`}
-              onClick={() => setActiveTab("privacy")}
+              onClick={() => switchTab("privacy")}
             >
               Privacy &amp; Certification
             </button>

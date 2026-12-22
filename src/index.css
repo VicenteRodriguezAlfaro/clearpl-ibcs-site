@@ -136,7 +136,8 @@ body {
   color: var(--ink);
 }
 
-.nav-btn--active {
+.nav-btn--active,
+.nav-btn--active:hover {
   background: #0f172a;
   color: #ffffff;
 }
