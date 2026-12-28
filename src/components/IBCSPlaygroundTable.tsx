@@ -4,11 +4,14 @@ import { RawPLNode } from "../data/sampleDatasets";
 export interface PlaygroundConfig {
   tierMode: "pro" | "free";
   themePreset: "ibcs" | "slate" | "compact";
+  density: "compact" | "standard" | "comfortable";
   comparisonMode: "pl" | "py" | "both";
   displayUnits: "auto" | "thousands" | "millions" | "none";
   currencySymbol: string;
   decimals: number;
   negativeStyle: "parentheses" | "minus";
+  positiveColor: string;
+  negativeColor: string;
   showBulletColumn: boolean;
   showDeltaBar: boolean;
   showDeltaPctPin: boolean;
@@ -186,9 +189,10 @@ export const IBCSPlaygroundTable: React.FC<IBCSPlaygroundTableProps> = ({
   const showComments = pro && config.showComments;
   const pctCap = Math.max(0.1, config.pctOutlierCap / 100);
 
-  const posColor = config.highContrast ? "#38bdf8" : "#16803C";
-  const negColor = config.highContrast ? "#fbbf24" : "#DC2626";
+  const posColor = config.highContrast ? "#38bdf8" : config.positiveColor;
+  const negColor = config.highContrast ? "#fbbf24" : config.negativeColor;
   const axisColor = config.highContrast ? "#e2e8f0" : "#475569";
+  const rowHeight = config.density === "compact" ? 26 : config.density === "comfortable" ? 38 : 32;
 
   const toggleCollapse = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -412,6 +416,7 @@ export const IBCSPlaygroundTable: React.FC<IBCSPlaygroundTableProps> = ({
                 <tr
                   key={row.id}
                   data-rid={row.id}
+                  style={{ height: `${rowHeight}px` }}
                   className={[
                     "pg-tr",
                     row.rowKind === "subtotal" ? "pg-tr--sub" : "",

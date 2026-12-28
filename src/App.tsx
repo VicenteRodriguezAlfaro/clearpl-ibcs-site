@@ -59,14 +59,17 @@ export const App: React.FC = () => {
 
   const activeDataset = SAMPLE_DATASETS.find((d) => d.id === datasetId) || SAMPLE_DATASETS[0];
 
-  const [config, setConfig] = useState<PlaygroundConfig>({
+  const buildDefaultConfig = (currency: string): PlaygroundConfig => ({
     tierMode: "pro",
     themePreset: "ibcs",
+    density: "standard",
     comparisonMode: "both",
     displayUnits: "auto",
-    currencySymbol: activeDataset.currency,
+    currencySymbol: currency,
     decimals: 1,
     negativeStyle: "parentheses",
+    positiveColor: "#16803C",
+    negativeColor: "#DC2626",
     showBulletColumn: true,
     showDeltaBar: true,
     showDeltaPctPin: true,
@@ -78,6 +81,8 @@ export const App: React.FC = () => {
     highContrast: false,
     pctOutlierCap: 50
   });
+
+  const [config, setConfig] = useState<PlaygroundConfig>(() => buildDefaultConfig(activeDataset.currency));
 
   const switchTab = (tab: PageTab) => {
     setActiveTab(tab);
@@ -274,9 +279,18 @@ export const App: React.FC = () => {
                 </div>
 
                 <aside className="pane-col" aria-label="Power BI Formatting Pane Simulator">
-                  <div className="pane-header">
-                    <SlidersHorizontal size={15} />
-                    <span>Power BI Format Pane</span>
+                  <div className="pane-header" style={{ justifyContent: "space-between" }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                      <SlidersHorizontal size={15} />
+                      <span>Power BI Format Pane</span>
+                    </span>
+                    <button
+                      type="button"
+                      className="pane-reset-btn"
+                      onClick={() => setConfig(buildDefaultConfig(activeDataset.currency))}
+                    >
+                      Reset
+                    </button>
                   </div>
 
                   <div className="pane-group">
@@ -301,6 +315,17 @@ export const App: React.FC = () => {
                         <option value="ibcs">IBCS Classic</option>
                         <option value="slate">Executive Slate [Pro]</option>
                         <option value="compact">Compact CFO [Pro]</option>
+                      </select>
+                    </label>
+                    <label className="pane-field">
+                      <span>Row Density</span>
+                      <select
+                        value={config.density}
+                        onChange={(e) => updateCfg("density", e.target.value as PlaygroundConfig["density"])}
+                      >
+                        <option value="compact">Compact</option>
+                        <option value="standard">Standard</option>
+                        <option value="comfortable">Comfortable</option>
                       </select>
                     </label>
                   </div>
@@ -330,15 +355,63 @@ export const App: React.FC = () => {
                         />
                       </label>
                     </div>
+                    <div className="pane-row-2">
+                      <label className="pane-field">
+                        <span>Negatives</span>
+                        <select
+                          value={config.negativeStyle}
+                          onChange={(e) => updateCfg("negativeStyle", e.target.value as PlaygroundConfig["negativeStyle"])}
+                        >
+                          <option value="parentheses">(12.4)</option>
+                          <option value="minus">-12.4</option>
+                        </select>
+                      </label>
+                      <label className="pane-field">
+                        <span>Decimals</span>
+                        <select
+                          value={config.decimals}
+                          onChange={(e) => updateCfg("decimals", Number(e.target.value))}
+                        >
+                          <option value={0}>0</option>
+                          <option value={1}>1</option>
+                          <option value={2}>2</option>
+                        </select>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div className="pane-group">
+                    <div className="pane-group-title">IBCS Colors &amp; Pin Cap</div>
+                    <div className="pane-row-2">
+                      <label className="pane-field">
+                        <span>Favorable</span>
+                        <input
+                          type="color"
+                          value={config.positiveColor}
+                          onChange={(e) => updateCfg("positiveColor", e.target.value)}
+                          style={{ height: "30px", padding: "2px" }}
+                        />
+                      </label>
+                      <label className="pane-field">
+                        <span>Unfavorable</span>
+                        <input
+                          type="color"
+                          value={config.negativeColor}
+                          onChange={(e) => updateCfg("negativeColor", e.target.value)}
+                          style={{ height: "30px", padding: "2px" }}
+                        />
+                      </label>
+                    </div>
                     <label className="pane-field">
-                      <span>Negatives</span>
-                      <select
-                        value={config.negativeStyle}
-                        onChange={(e) => updateCfg("negativeStyle", e.target.value as PlaygroundConfig["negativeStyle"])}
-                      >
-                        <option value="parentheses">Accounting (12.4)</option>
-                        <option value="minus">Minus -12.4</option>
-                      </select>
+                      <span>Δ% Outlier Cap: ±{config.pctOutlierCap}%</span>
+                      <input
+                        type="range"
+                        min={15}
+                        max={150}
+                        step={5}
+                        value={config.pctOutlierCap}
+                        onChange={(e) => updateCfg("pctOutlierCap", Number(e.target.value))}
+                      />
                     </label>
                   </div>
 

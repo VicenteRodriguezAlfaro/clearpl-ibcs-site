@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
   brandName: "ClearPL",
-  companyName: "ClearPL Analytics",
+  companyName: "Vicho Rodriguez · ClearPL Analytics",
   tagline: "IBCS Variance & P&L for Power BI",
-  supportEmail: "support@clearpl.app",
+  supportEmail: "virodriguezalfaro@gmail.com",
   siteUrl: "https://clearpl.app",
   effectiveDate: "December 2026",
   pricing: {
