@@ -12,6 +12,7 @@ import {
   Sparkles
 } from "lucide-react";
 import { IBCSPlaygroundTable, PlaygroundConfig } from "./components/IBCSPlaygroundTable";
+import { SITE_CONFIG } from "./config/siteConfig";
 import { SAMPLE_DATASETS } from "./data/sampleDatasets";
 
 type PageTab = "playground" | "pricing" | "support" | "privacy" | "terms";
@@ -116,8 +117,8 @@ export const App: React.FC = () => {
               <span className="bm-pos-2" />
             </div>
             <div>
-              <div className="brand-name">ClearPL</div>
-              <div className="brand-sub">IBCS Variance &amp; P&amp;L for Power BI</div>
+              <div className="brand-name">{SITE_CONFIG.brandName}</div>
+              <div className="brand-sub">{SITE_CONFIG.tagline}</div>
             </div>
           </div>
 
@@ -188,7 +189,7 @@ export const App: React.FC = () => {
                   <div className="metric-lbl">Server &amp; Cloud Infra</div>
                 </div>
                 <div className="metric-card">
-                  <div className="metric-val">$5.99</div>
+                  <div className="metric-val">{SITE_CONFIG.pricing.proMonthly}</div>
                   <div className="metric-lbl">Pro / user / mo (AppSource)</div>
                 </div>
                 <div className="metric-card">
@@ -447,9 +448,11 @@ export const App: React.FC = () => {
                 <div className="featured-tag">MOST POPULAR</div>
                 <div className="price-tier">ClearPL Pro</div>
                 <div className="price-amount">
-                  $5.99 <span>/ user / mo</span>
+                  {SITE_CONFIG.pricing.proMonthly} <span>/ user / mo</span>
                 </div>
-                <div className="price-annual">or $49 / user / year (save 32%) via Microsoft AppSource</div>
+                <div className="price-annual">
+                  or {SITE_CONFIG.pricing.proAnnual} / user / year ({SITE_CONFIG.pricing.annualSavingsNote}) via Microsoft AppSource
+                </div>
                 <p className="price-desc">Complete CFO &amp; FP&amp;A boardroom suite with zero server overhead.</p>
                 <ul className="price-list">
                   <li><Check size={15} /> Everything in Free Core</li>
@@ -505,7 +508,7 @@ export const App: React.FC = () => {
 
             <div className="support-box">
               <strong>Need Help or Enterprise Volume Licensing?</strong>
-              <span>Email support@clearpl.app · Response SLA within 1 business day.</span>
+              <span>Email {SITE_CONFIG.supportEmail} · Response SLA within 1 business day.</span>
             </div>
           </section>
         )}
@@ -517,7 +520,7 @@ export const App: React.FC = () => {
                 <Lock size={13} /> AppSource Certification &amp; Privacy Policy
               </div>
               <h2>Zero Data Collection. 100% Client-Side Execution.</h2>
-              <p>Effective Date: December 2026 · ClearPL Analytics</p>
+              <p>Effective Date: {SITE_CONFIG.effectiveDate} · {SITE_CONFIG.companyName}</p>
             </div>
 
             <div className="privacy-card">
@@ -544,7 +547,7 @@ export const App: React.FC = () => {
               </p>
 
               <h3>4. Contact</h3>
-              <p>For privacy, security questionnaires, or SOC/compliance inquiries: <strong>support@clearpl.app</strong>.</p>
+              <p>For privacy, security questionnaires, or SOC/compliance inquiries: <strong>{SITE_CONFIG.supportEmail}</strong>.</p>
             </div>
           </section>
         )}
@@ -556,13 +559,13 @@ export const App: React.FC = () => {
                 <ShieldCheck size={13} /> End-User License Agreement (EULA)
               </div>
               <h2>Terms of Use &amp; Software License</h2>
-              <p>Effective Date: December 2026 · ClearPL Analytics</p>
+              <p>Effective Date: {SITE_CONFIG.effectiveDate} · {SITE_CONFIG.companyName}</p>
             </div>
 
             <div className="privacy-card">
               <h3>1. License Grant</h3>
               <p>
-                ClearPL Analytics grants you a non-exclusive, non-transferable license to use the ClearPL Power BI
+                {SITE_CONFIG.companyName} grants you a non-exclusive, non-transferable license to use the {SITE_CONFIG.brandName} Power BI
                 Custom Visual within Microsoft Power BI Desktop, Power BI Service, and Power BI Embedded in accordance
                 with your active Microsoft AppSource tier (Free Core or paid Pro/Enterprise seat assignment).
               </p>
